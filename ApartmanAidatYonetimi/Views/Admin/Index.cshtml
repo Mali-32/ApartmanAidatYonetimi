@@ -1,0 +1,135 @@
+﻿@model List<ApartmanAidatYonetimi.Models.AppUser>
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+
+    var tumAidatlar = ViewBag.TumAidatlar as List<ApartmanAidatYonetimi.Models.AidatBorc> ?? new List<ApartmanAidatYonetimi.Models.AidatBorc>();
+    var toplamSakin = Model.Count;
+
+    var guncelAidatlar = new List<ApartmanAidatYonetimi.Models.AidatBorc>();
+    foreach (var sakin in Model)
+    {
+        var sonAidat = tumAidatlar.LastOrDefault(a => a.AppUserId == sakin.Id);
+        if (sonAidat != null) guncelAidatlar.Add(sonAidat);
+    }
+
+    var tahsilEdilen = guncelAidatlar.Where(a => a.OdendiMi).Sum(a => a.Tutar);
+    var bekleyenBorc = guncelAidatlar.Where(a => !a.OdendiMi).Sum(a => a.Tutar);
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold" style="color: #1e3c72;">Yönetim Paneli</h2>
+            <p class="text-muted">Sitenin finansal durumunu ve sakinlerini buradan yönetin.</p>
+        </div>
+        <div>
+            <a asp-action="SakinEkle" class="btn btn-primary shadow-sm me-2">+ Yeni Sakin</a>
+            <a asp-action="AidatBelirle" class="btn btn-warning shadow-sm">💰 Toplu Aidat Ata</a>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card bg-info text-white h-100 shadow-sm border-0" style="border-radius: 12px;">
+                <div class="card-body">
+                    <h5 class="card-title opacity-75 fw-bold">Toplam Daire / Sakin</h5>
+                    <h2 class="fw-bold display-5">@toplamSakin</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white h-100 shadow-sm border-0" style="border-radius: 12px;">
+                <div class="card-body">
+                    <h5 class="card-title opacity-75 fw-bold">Bu Dönem Tahsil Edilen</h5>
+                    <h2 class="fw-bold display-5">@tahsilEdilen ₺</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-danger text-white h-100 shadow-sm border-0" style="border-radius: 12px;">
+                <div class="card-body">
+                    <h5 class="card-title opacity-75 fw-bold">Güncel Bekleyen Borçlar</h5>
+                    <h2 class="fw-bold display-5">@bekleyenBorc ₺</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card p-3 shadow-sm border-0" style="border-radius: 15px;">
+        <div class="mb-3">
+            <a asp-action="Index" asp-route-filtre="Tumu" class="btn btn-sm @(ViewBag.AktifFiltre == "Tumu" ? "btn-dark" : "btn-outline-dark") fw-bold px-3">Tümü</a>
+            <a asp-action="Index" asp-route-filtre="Odenen" class="btn btn-sm @(ViewBag.AktifFiltre == "Odenen" ? "btn-success" : "btn-outline-success") fw-bold px-3">Ödenenler</a>
+            <a asp-action="Index" asp-route-filtre="Odenmeyen" class="btn btn-sm @(ViewBag.AktifFiltre == "Odenmeyen" ? "btn-danger" : "btn-outline-danger") fw-bold px-3">Ödenmeyenler</a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle border-top">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Daire</th>
+                        <th>Ad Soyad</th>
+                        <th>Dönem</th>
+                        <th>Tutar</th>
+                        <th>Durum</th>
+                        <th>Açıklama</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var sakin in Model)
+                    {
+                        var aidat = tumAidatlar.LastOrDefault(a => a.AppUserId == sakin.Id);
+
+                        bool goster = true;
+                        if (ViewBag.AktifFiltre == "Odenen" && (aidat == null || !aidat.OdendiMi)) goster = false;
+                        if (ViewBag.AktifFiltre == "Odenmeyen" && (aidat == null || aidat.OdendiMi)) goster = false;
+
+                        if (goster)
+                        {
+                            <tr>
+                                <td><span class="badge bg-secondary fs-6">@sakin.DaireNo</span></td>
+                                <td class="fw-bold text-dark">@sakin.Ad @sakin.Soyad</td>
+
+                                @if (aidat != null)
+                                {
+                                    <td class="text-muted">@aidat.Ay.ToString("MMM yyyy")</td>
+                                    <td class="text-danger fw-bold">@aidat.Tutar ₺</td>
+                                    <td>
+                                        @if (aidat.OdendiMi)
+                                        {
+                                            <span class="badge bg-success">Ödendi</span>
+                                        }
+                                        else
+                                        {
+
+                                            <span class="badge bg-danger">Ödenmedi</span>
+                                        }
+                                    </td>
+                                    <td><small class="text-muted">@aidat.OdemeBildirimi</small></td>
+                                }
+                                else
+                                {
+                                    <td class="text-muted">-</td>
+                                    <td class="fw-bold">0 ₺</td>
+                                    <td><span class="badge bg-light text-dark border">Yok</span></td>
+                                    <td class="text-muted">-</td>
+                                }
+
+                                <td>
+                                    <a asp-action="SakinDuzenle" asp-route-id="@sakin.Id" class="btn btn-sm btn-outline-info fw-bold shadow-sm">Düzenle</a>
+
+                                    <a asp-action="SakinSil" asp-route-id="@sakin.Id" class="btn btn-sm btn-outline-danger fw-bold shadow-sm ms-1" onclick="return confirm('Bu kişiyi sistemden tamamen silmek istediğinize emin misiniz?');">Sil</a>
+
+                                    @if (aidat != null && !aidat.OdendiMi)
+                                    {
+                                        <a asp-action="OdemeOnayla" asp-route-id="@aidat.Id" class="btn btn-sm btn-success fw-bold shadow-sm ms-1">Onayla</a>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

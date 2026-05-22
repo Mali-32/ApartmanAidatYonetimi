@@ -1,0 +1,48 @@
+﻿@model ApartmanAidatYonetimi.Models.AidatBorc
+@{
+    ViewData["Title"] = "Aidat ve Borç Yansıt";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card shadow border-warning">
+                <div class="card-header bg-warning text-dark fw-bold">
+                    <h4 class="mb-0">Daireye Yeni Borç / Aidat Yansıt</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="AidatBelirle" method="post">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Borçlandırılacak Daire / Sakin</label>
+                         
+                            <select asp-for="AppUserId" class="form-select" required>
+                                <option value="">--- Daire Seçiniz ---</option>
+                                @foreach (var sakin in ViewBag.Sakinler)
+                                {
+                                    <option value="@sakin.Id">@sakin.DaireNo - @sakin.Ad @sakin.Soyad</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Aidat Dönemi (Ay/Yıl)</label>
+                          
+                            <input asp-for="Ay" type="date" class="form-control" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tutar (₺)</label>
+                            <input asp-for="Tutar" type="number" step="0.01" class="form-control" placeholder="Örn: 1500" required />
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-warning fw-bold">Borcu Sisteme Yansıt</button>
+                            <a asp-action="Index" class="btn btn-secondary">İptal</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,68 @@
+﻿@model ApartmanAidatYonetimi.Models.AppUser
+@{
+    ViewData["Title"] = "Yeni Sakin Ekle";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0" style="border-radius: 15px;">
+                <div class="card-header text-white text-center" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); border-radius: 15px 15px 0 0;">
+                    <h4 class="mb-0 py-2 fw-bold"><i class="bi bi-person-plus-fill"></i> Sisteme Yeni Sakin Kaydet</h4>
+                </div>
+                <div class="card-body p-5 bg-light">
+
+                    @if (ViewBag.Hata != null)
+                    {
+                        <div class="alert alert-danger fw-bold shadow-sm"><i class="bi bi-exclamation-triangle"></i> @ViewBag.Hata</div>
+                    }
+
+                    <form asp-action="SakinEkle" method="post">
+                        <h5 class="text-secondary border-bottom pb-2 mb-4">Kişisel Bilgiler</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold text-dark">Adı</label>
+                                <input asp-for="Ad" class="form-control form-control-lg shadow-sm" required />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold text-dark">Soyadı</label>
+                                <input asp-for="Soyad" class="form-control form-control-lg shadow-sm" required />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold text-dark">Daire Numarası</label>
+                                <input asp-for="DaireNo" class="form-control form-control-lg shadow-sm" placeholder="Örn: 12" required />
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold text-dark">Telefon (İsteğe Bağlı)</label>
+                                <input asp-for="Telefon" class="form-control form-control-lg shadow-sm" placeholder="05..." />
+                            </div>
+                        </div>
+
+                        <h5 class="text-secondary border-bottom pb-2 mb-4">Sistem Giriş Bilgileri</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold text-dark">E-posta Adresi</label>
+                                <input asp-for="Email" type="email" class="form-control form-control-lg shadow-sm border-primary" placeholder="isim@site.com" required />
+                                <small class="text-muted">Kişi bu mail ile sisteme girecek.</small>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold text-dark">Geçici Şifre Belirle</label>
+                                <input asp-for="Sifre" type="text" class="form-control form-control-lg shadow-sm border-primary" placeholder="123456" required />
+                                <small class="text-muted">Giriş için vereceğiniz ilk şifre.</small>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg shadow fw-bold">Sisteme Kaydet</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary fw-bold mt-2">Vazgeç ve Panele Dön</a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

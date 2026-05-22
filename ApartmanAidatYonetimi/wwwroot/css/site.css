@@ -1,0 +1,54 @@
+/* Google'dan modern ve þýk bir yazý tipi çekiyoruz */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f7f6; /* Çok hafif, göz yormayan gri/mavi bir arkaplan */
+    color: #333;
+}
+
+/* Menü Tasarýmý */
+.navbar {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%) !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.navbar-brand, .nav-link {
+    color: #ffffff !important;
+}
+
+    .nav-link:hover {
+        color: #ffd700 !important; /* Üzerine gelince sarý parlasýn */
+    }
+
+/* Kart (Card) ve Kutu Tasarýmlarý */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+    .card:hover {
+        transform: translateY(-5px); /* Üzerine gelince hafifçe havaya kalkma efekti */
+    }
+
+/* Tablo Tasarýmý */
+.table {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(0,0,0,0.05);
+}
+
+    .table thead {
+        background-color: #343a40;
+        color: white;
+    }
+
+/* Butonlara Hafif Kavis */
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}

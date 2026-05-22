@@ -1,0 +1,56 @@
+﻿@model ApartmanAidatYonetimi.Models.AppUser
+@{
+    ViewData["Title"] = "Sakin Bilgilerini Düzenle";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card shadow border-info">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">Daire ve Sakin Bilgilerini Güncelle</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="SakinDuzenle" method="post">
+
+                     
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Adı</label>
+                            <input asp-for="Ad" class="form-control" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Soyadı</label>
+                            <input asp-for="Soyad" class="form-control" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Daire No</label>
+                            <input asp-for="DaireNo" class="form-control" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Telefon Numarası</label>
+                            <input asp-for="Telefon" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Sistem Rolü</label>
+                            <select asp-for="Rol" class="form-select">
+                                <option value="Kullanici">Normal Kullanıcı (Apartman Sakini)</option>
+                                <option value="Admin">Yönetici (Admin)</option>
+                            </select>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-info text-white">Değişiklikleri Kaydet</button>
+                            <a asp-action="Index" class="btn btn-secondary">İptal</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

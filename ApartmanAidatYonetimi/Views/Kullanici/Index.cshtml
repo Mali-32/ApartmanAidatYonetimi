@@ -1,0 +1,100 @@
+﻿@model List<ApartmanAidatYonetimi.Models.AidatBorc>
+@{
+    ViewData["Title"] = "Benim Borçlarım";
+    var kullanici = ViewBag.KullaniciBilgisi as ApartmanAidatYonetimi.Models.AppUser;
+
+    var bekleyenBorcum = Model.Where(a => !a.OdendiMi).Sum(a => a.Tutar);
+    var buguneKadarOdedigim = Model.Where(a => a.OdendiMi).Sum(a => a.Tutar);
+}
+
+<div class="container mt-4">
+ 
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold" style="color: #1e3c72;">Sakin Paneli</h2>
+            <p class="text-muted">Hoşgeldiniz, <strong>@kullanici.Ad @kullanici.Soyad</strong> (Daire @kullanici.DaireNo)</p>
+        </div>
+    </div>
+
+    
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card bg-danger text-white h-100 shadow">
+                <div class="card-body text-center">
+                    <h5 class="card-title opacity-75">Ödenecek Güncel Borcum</h5>
+                    <h2 class="fw-bold display-5">@bekleyenBorcum ₺</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card bg-success text-white h-100 shadow">
+                <div class="card-body text-center">
+                    <h5 class="card-title opacity-75">Bugüne Kadar Ödediklerim</h5>
+                    <h2 class="fw-bold display-5">@buguneKadarOdedigim ₺</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  
+    <div class="card p-3 shadow-sm border-0">
+        <h4 class="mb-3 text-secondary border-bottom pb-2">Aidat ve Gider Geçmişim</h4>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Dönem (Ay/Yıl)</th>
+                        <th>Tutar</th>
+                        <th>Durum</th>
+                        <th>Yönetime İlettiğim Mesaj</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Count == 0)
+                    {
+                        <tr><td colspan="5" class="text-center text-muted fw-bold py-4">Sistemde adınıza kayıtlı hiçbir borç veya aidat bulunmuyor. Harika!</td></tr>
+                    }
+                    else
+                    {
+                        @foreach (var aidat in Model.OrderByDescending(a => a.Ay))
+                        {
+                            <tr>
+                                <td class="fw-bold">@aidat.Ay.ToString("MMMM yyyy")</td>
+                                <td class="text-danger fw-bold fs-5">@aidat.Tutar ₺</td>
+                                <td>
+                                    @if (aidat.OdendiMi)
+                                    {
+                                        <span class="badge bg-success fs-6"><i class="bi bi-check-circle"></i> Ödendi</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger fs-6"><i class="bi bi-x-circle"></i> Ödenmedi</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (aidat.OdemeBildirimi != "-")
+                                    {
+                                        <span class="text-primary fw-bold">@aidat.OdemeBildirimi</span>
+                                        <br />
+         }
+                                    <small class="text-muted">@aidat.KullaniciAciklamasi</small>
+                                </td>
+                                <td>
+                                    @if (!aidat.OdendiMi)
+                                    {
+                                        <a asp-action="BildirimYap" asp-route-id="@aidat.Id" class="btn btn-sm btn-outline-primary shadow-sm">Ödeme Bildir / Açıklama Ekle</a>
+                                    }
+                                    else
+                                    {
+                                        <button class="btn btn-sm btn-light border" disabled>Yönetim Onayladı</button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
